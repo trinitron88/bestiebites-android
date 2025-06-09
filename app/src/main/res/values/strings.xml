@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">BestieBites</string>
+    <string name="title_scan">Analyze</string>
+    <string name="title_history">History</string>
+    <string name="title_insight">Insight</string>
+    <string name="analyzingMessage">Analyzing…</string>
+</resources>

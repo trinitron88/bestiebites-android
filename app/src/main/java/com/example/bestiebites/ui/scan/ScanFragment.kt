@@ -34,6 +34,7 @@ class ScanFragment : Fragment() {
 
     private lateinit var imageView: ImageView
     private lateinit var analyzeButton: Button
+    private lateinit var galleryButton: Button
     private var photoUri: Uri? = null
     private var selectedImageUri: Uri? = null
     private lateinit var resultTextView: TextView
@@ -44,6 +45,14 @@ class ScanFragment : Fragment() {
             selectedImageUri = photoUri
             imageView.setImageURI(photoUri)
             startImageAnalysis(photoUri!!)
+        }
+    }
+
+    private val pickImageLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        uri?.let {
+            selectedImageUri = it
+            imageView.setImageURI(it)
+            startImageAnalysis(it)
         }
     }
 
@@ -64,6 +73,11 @@ class ScanFragment : Fragment() {
             val photoFile = File(requireContext().cacheDir, "temp_photo.jpg")
             photoUri = FileProvider.getUriForFile(requireContext(), "${requireContext().packageName}.provider", photoFile)
             takePictureLauncher.launch(photoUri)
+        }
+
+        galleryButton = root.findViewById(R.id.button_pick_from_gallery)
+        galleryButton.setOnClickListener {
+            pickImageLauncher.launch("image/*")
         }
 
         return root

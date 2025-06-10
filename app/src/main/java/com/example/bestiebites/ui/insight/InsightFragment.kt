@@ -7,6 +7,11 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.github.mikephil.charting.data.Entry
+import com.github.mikephil.charting.data.LineData
+import com.github.mikephil.charting.data.LineDataSet
+import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
+import com.github.mikephil.charting.interfaces.datasets.ILineDataSet
 import com.example.bestiebites.databinding.FragmentInsightBinding
 
 class InsightFragment : Fragment() {
@@ -31,6 +36,34 @@ class InsightFragment : Fragment() {
         val textView: TextView = binding.textNotifications
         notificationsViewModel.text.observe(viewLifecycleOwner) {
             textView.text = it
+        }
+
+        val chart = binding.macroChart
+        notificationsViewModel.macroData.observe(viewLifecycleOwner) { data ->
+            val proteinEntries = ArrayList<Entry>()
+            val carbEntries = ArrayList<Entry>()
+            val fatEntries = ArrayList<Entry>()
+            val labels = ArrayList<String>()
+
+            data.forEachIndexed { index, entry ->
+                proteinEntries.add(Entry(index.toFloat(), entry.protein))
+                carbEntries.add(Entry(index.toFloat(), entry.carbs))
+                fatEntries.add(Entry(index.toFloat(), entry.fat))
+                labels.add(entry.label)
+            }
+
+            val proteinSet = LineDataSet(proteinEntries, "Protein (g)")
+            val carbSet = LineDataSet(carbEntries, "Carbs (g)")
+            val fatSet = LineDataSet(fatEntries, "Fat (g)")
+
+            val dataSets = ArrayList<ILineDataSet>()
+            dataSets.add(proteinSet)
+            dataSets.add(carbSet)
+            dataSets.add(fatSet)
+
+            chart.xAxis.valueFormatter = IndexAxisValueFormatter(labels)
+            chart.data = LineData(dataSets)
+            chart.invalidate()
         }
         return root
     }

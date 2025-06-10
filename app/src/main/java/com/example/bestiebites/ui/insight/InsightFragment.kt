@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.core.content.ContextCompat
 import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.LineData
 import com.github.mikephil.charting.data.LineDataSet
@@ -55,6 +56,11 @@ class InsightFragment : Fragment() {
             val proteinSet = LineDataSet(proteinEntries, "Protein (g)")
             val carbSet = LineDataSet(carbEntries, "Carbs (g)")
             val fatSet = LineDataSet(fatEntries, "Fat (g)")
+
+            // Assign distinct colors to each line
+            proteinSet.color = ContextCompat.getColor(requireContext(), R.color.cyan)
+            carbSet.color = ContextCompat.getColor(requireContext(), R.color.orange)
+            fatSet.color = ContextCompat.getColor(requireContext(), R.color.light_green)
 
             // Use a curved line style for smoother graph lines
             proteinSet.mode = LineDataSet.Mode.CUBIC_BEZIER

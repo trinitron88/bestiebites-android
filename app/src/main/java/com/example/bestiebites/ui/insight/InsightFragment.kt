@@ -56,6 +56,11 @@ class InsightFragment : Fragment() {
             val carbSet = LineDataSet(carbEntries, "Carbs (g)")
             val fatSet = LineDataSet(fatEntries, "Fat (g)")
 
+            // Use a curved line style for smoother graph lines
+            proteinSet.mode = LineDataSet.Mode.CUBIC_BEZIER
+            carbSet.mode = LineDataSet.Mode.CUBIC_BEZIER
+            fatSet.mode = LineDataSet.Mode.CUBIC_BEZIER
+
             val dataSets = ArrayList<ILineDataSet>()
             dataSets.add(proteinSet)
             dataSets.add(carbSet)

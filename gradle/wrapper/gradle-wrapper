@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+BASEDIR=$(dirname "$0")
+if [ -f "$BASEDIR/gradle-wrapper.jar" ]; then
+    java -jar "$BASEDIR/gradle-wrapper.jar" "$@"
+else
+    echo "gradle wrapper jar not found" >&2
+    exit 1
+fi

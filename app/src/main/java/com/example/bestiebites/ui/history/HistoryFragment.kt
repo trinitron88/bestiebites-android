@@ -1,16 +1,14 @@
 package com.example.bestiebites.ui.history
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.util.Log
+import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.fragment.app.Fragment
 import com.example.bestiebites.databinding.FragmentHistoryBinding
-import com.example.bestiebites.ui.history.HistoryAdapter
-import com.example.bestiebites.ui.history.HistoryItem
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.OkHttpClient
@@ -71,7 +69,7 @@ class HistoryFragment : Fragment() {
                         val protein = obj.optInt("protein")
                         val fat = obj.optInt("fat")
                         val carbs = obj.optInt("carbs")
-                        val meal = obj.optString("mealIdentifiedAs")
+                        val meal = obj.optString("MealIdentifiedAs")
                         items.add(HistoryItem(protein, fat, carbs, meal))
                     }
                 } catch (e: Exception) {

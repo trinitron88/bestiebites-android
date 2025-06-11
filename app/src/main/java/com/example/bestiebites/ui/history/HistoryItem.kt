@@ -4,5 +4,5 @@ data class HistoryItem(
     val protein: Int,
     val fat: Int,
     val carbs: Int,
-    val mealIdentifiedAs: String
+    val MealIdentifiedAs: String
 )

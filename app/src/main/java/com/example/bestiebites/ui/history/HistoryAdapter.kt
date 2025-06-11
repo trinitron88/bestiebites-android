@@ -22,9 +22,9 @@ class HistoryAdapter(private var items: List<HistoryItem>) : RecyclerView.Adapte
 
     override fun onBindViewHolder(holder: HistoryViewHolder, position: Int) {
         val item = items[position]
-        holder.mealNameText.text = item.mealIdentifiedAs
+        holder.mealNameText.text = item.MealIdentifiedAs
         holder.macrosText.text =
-            "Protein: ${item.protein}g, Carbs: ${item.carbs}g, Fat: ${item.fat}g"
+            "Meal: ${item.MealIdentifiedAs}, Protein: ${item.protein}g, Carbs: ${item.carbs}g, Fat: ${item.fat}g"
     }
 
     override fun getItemCount(): Int = items.size

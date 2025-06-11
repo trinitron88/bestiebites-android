@@ -76,6 +76,7 @@ class InsightFragment : Fragment() {
             dataSets.add(fatSet)
 
             chart.data = LineData(dataSets)
+            chart.description.isEnabled = false
             chart.invalidate()
         }
         return root

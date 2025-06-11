@@ -13,6 +13,7 @@ import com.example.bestiebites.databinding.FragmentInsightBinding
 import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.LineData
 import com.github.mikephil.charting.data.LineDataSet
+import com.github.mikephil.charting.components.Legend
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
 import com.github.mikephil.charting.interfaces.datasets.ILineDataSet
 
@@ -58,6 +59,11 @@ class InsightFragment : Fragment() {
             val carbSet = LineDataSet(carbEntries, "Carbs (g)")
             val fatSet = LineDataSet(fatEntries, "Fat (g)")
 
+            // Hide point value labels to avoid overlap
+            proteinSet.setDrawValues(false)
+            carbSet.setDrawValues(false)
+            fatSet.setDrawValues(false)
+
             // Assign distinct colors to each line
             proteinSet.color = ContextCompat.getColor(requireContext(), R.color.cyan)
             carbSet.color = ContextCompat.getColor(requireContext(), R.color.orange)
@@ -74,6 +80,14 @@ class InsightFragment : Fragment() {
             dataSets.add(fatSet)
 
             chart.xAxis.valueFormatter = IndexAxisValueFormatter(labels)
+
+            val legend = chart.legend
+            legend.verticalAlignment = Legend.LegendVerticalAlignment.BOTTOM
+            legend.horizontalAlignment = Legend.LegendHorizontalAlignment.CENTER
+            legend.orientation = Legend.LegendOrientation.HORIZONTAL
+            legend.setDrawInside(false)
+            legend.isWordWrapEnabled = true
+
             chart.data = LineData(dataSets)
             chart.invalidate()
         }

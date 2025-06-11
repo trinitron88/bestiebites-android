@@ -47,10 +47,8 @@ class InsightViewModel : ViewModel() {
                         val protein = obj.optInt("protein")
                         val fat = obj.optInt("fat")
                         val carbs = obj.optInt("carbs")
-                        val label = obj.optString("MealIdentifiedAs", "Meal ${'$'}{i + 1}")
                         entries.add(
                             MacroEntry(
-                                label,
                                 protein.toFloat(),
                                 carbs.toFloat(),
                                 fat.toFloat()

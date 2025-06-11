@@ -10,10 +10,10 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.example.bestiebites.R
 import com.example.bestiebites.databinding.FragmentInsightBinding
+import com.github.mikephil.charting.components.Legend
 import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.LineData
 import com.github.mikephil.charting.data.LineDataSet
-import com.github.mikephil.charting.components.Legend
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
 import com.github.mikephil.charting.interfaces.datasets.ILineDataSet
 
@@ -52,7 +52,6 @@ class InsightFragment : Fragment() {
                 proteinEntries.add(Entry(index.toFloat(), entry.protein))
                 carbEntries.add(Entry(index.toFloat(), entry.carbs))
                 fatEntries.add(Entry(index.toFloat(), entry.fat))
-                labels.add(entry.label)
             }
 
             val proteinSet = LineDataSet(proteinEntries, "Protein (g)")
@@ -87,6 +86,12 @@ class InsightFragment : Fragment() {
             legend.orientation = Legend.LegendOrientation.HORIZONTAL
             legend.setDrawInside(false)
             legend.isWordWrapEnabled = true
+
+//            val xAxis = chart.xAxis
+//            xAxis.granularity = 1f
+//            xAxis.labelRotationAngle = -45f // or -90f if needed
+//            xAxis.position = XAxis.XAxisPosition.BOTTOM
+//            xAxis.setAvoidFirstLastClipping(true)
 
             chart.data = LineData(dataSets)
             chart.invalidate()

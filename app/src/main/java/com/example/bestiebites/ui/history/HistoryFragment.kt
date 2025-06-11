@@ -68,9 +68,11 @@ class HistoryFragment : Fragment() {
                     val array = JSONArray(body)
                     for (i in 0 until array.length()) {
                         val obj = array.getJSONObject(i)
-                        val date = obj.optString("date")
-                        val desc = obj.optString("description")
-                        items.add(HistoryItem(date, desc))
+                        val protein = obj.optInt("protein")
+                        val fat = obj.optInt("fat")
+                        val carbs = obj.optInt("carbs")
+                        val meal = obj.optString("mealIdentifiedAs")
+                        items.add(HistoryItem(protein, fat, carbs, meal))
                     }
                 } catch (e: Exception) {
                     Log.e("History", "Parsing error", e)

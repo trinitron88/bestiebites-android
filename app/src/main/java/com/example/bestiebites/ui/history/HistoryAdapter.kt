@@ -10,8 +10,8 @@ import com.example.bestiebites.R
 class HistoryAdapter(private var items: List<HistoryItem>) : RecyclerView.Adapter<HistoryAdapter.HistoryViewHolder>() {
 
     class HistoryViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val dateText: TextView = view.findViewById(R.id.text_date)
-        val descText: TextView = view.findViewById(R.id.text_description)
+        val mealNameText: TextView = view.findViewById(R.id.text_meal_name)
+        val macrosText: TextView = view.findViewById(R.id.text_macros)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HistoryViewHolder {
@@ -22,8 +22,9 @@ class HistoryAdapter(private var items: List<HistoryItem>) : RecyclerView.Adapte
 
     override fun onBindViewHolder(holder: HistoryViewHolder, position: Int) {
         val item = items[position]
-        holder.dateText.text = item.date
-        holder.descText.text = item.description
+        holder.mealNameText.text = item.mealIdentifiedAs
+        holder.macrosText.text =
+            "Protein: ${item.protein}g, Carbs: ${item.carbs}g, Fat: ${item.fat}g"
     }
 
     override fun getItemCount(): Int = items.size

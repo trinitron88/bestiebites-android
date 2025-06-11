@@ -1,6 +1,8 @@
 package com.example.bestiebites.ui.history
 
 data class HistoryItem(
-    val date: String,
-    val description: String
+    val protein: Int,
+    val fat: Int,
+    val carbs: Int,
+    val mealIdentifiedAs: String
 )

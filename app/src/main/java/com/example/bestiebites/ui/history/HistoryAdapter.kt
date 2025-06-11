@@ -7,7 +7,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.bestiebites.R
 
-class HistoryAdapter(private var items: List<HistoryItem>) : RecyclerView.Adapter<HistoryAdapter.HistoryViewHolder>() {
+class HistoryAdapter(private val items: MutableList<HistoryItem>) : RecyclerView.Adapter<HistoryAdapter.HistoryViewHolder>() {
 
     class HistoryViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val mealNameText: TextView = view.findViewById(R.id.text_meal_name)
@@ -30,8 +30,18 @@ class HistoryAdapter(private var items: List<HistoryItem>) : RecyclerView.Adapte
     override fun getItemCount(): Int = items.size
 
     fun updateData(newItems: List<HistoryItem>) {
-        items = newItems
+        items.clear()
+        items.addAll(newItems)
         notifyDataSetChanged()
+    }
+
+    fun getItem(position: Int): HistoryItem = items[position]
+
+    fun removeItem(position: Int) {
+        if (position in items.indices) {
+            items.removeAt(position)
+            notifyItemRemoved(position)
+        }
     }
 }
 

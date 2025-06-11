@@ -1,26 +1,24 @@
 package com.example.bestiebites.ui.history
 
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Paint
-import androidx.core.content.ContextCompat
 import com.example.bestiebites.databinding.FragmentHistoryBinding
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
-import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
 import java.io.IOException
 
@@ -141,7 +139,7 @@ class HistoryFragment : Fragment() {
 
     private fun deleteHistoryItem(item: HistoryItem, position: Int) {
         val request = Request.Builder()
-            .url("http://35.209.224.132:4000/history/${'$'}{item.id}")
+            .url("http://35.209.224.132:4000/history/${item.id}")
             .delete()
             .build()
 

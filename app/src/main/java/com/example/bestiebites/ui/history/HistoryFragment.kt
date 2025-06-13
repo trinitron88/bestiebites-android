@@ -8,6 +8,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isGone
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -42,6 +43,7 @@ class HistoryFragment : Fragment() {
         adapter = HistoryAdapter(mutableListOf())
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
         recyclerView.adapter = adapter
+        binding.textEmptyHistory.isGone = true
 
         val itemTouchHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT) {
             override fun onMove(
@@ -132,6 +134,7 @@ class HistoryFragment : Fragment() {
 
                 requireActivity().runOnUiThread {
                     adapter.updateData(items)
+                    binding.textEmptyHistory.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
                 }
             }
         })
@@ -156,6 +159,9 @@ class HistoryFragment : Fragment() {
 
         requireActivity().runOnUiThread {
             adapter.removeItem(position)
+            if (adapter.itemCount == 0) {
+                binding.textEmptyHistory.visibility = View.VISIBLE
+            }
         }
     }
 
